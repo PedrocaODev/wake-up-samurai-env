@@ -28,6 +28,7 @@ else
              "$TARGET_DIR/.config/herdr" \
              "$TARGET_DIR/.config/nvim/colors" \
              "$TARGET_DIR/.config/nvim/lua/plugins" \
+             "$TARGET_DIR/.config/nvim/lua/config" \
              "$TARGET_DIR/.pi/agent/themes" \
              "$TARGET_DIR/.config/hypr" \
              "$TARGET_DIR/.config/waybar" \
@@ -38,6 +39,13 @@ else
     ln -sf "$DOTFILES_DIR/herdr/.config/herdr/config.toml" "$TARGET_DIR/.config/herdr/config.toml"
     ln -sf "$DOTFILES_DIR/nvim/.config/nvim/colors/wake-up-samurai.lua" "$TARGET_DIR/.config/nvim/colors/wake-up-samurai.lua"
     ln -sf "$DOTFILES_DIR/nvim/.config/nvim/lua/plugins/colorscheme.lua" "$TARGET_DIR/.config/nvim/lua/plugins/colorscheme.lua"
+    for nvim_file in init.lua lazyvim.json lazy-lock.json stylua.toml .neoconf.json .gitignore \
+                     lua/config/autocmds.lua lua/config/keymaps.lua lua/config/lazy.lua \
+                     lua/config/options.lua lua/config/remote_clipboard.lua \
+                     lua/plugins/disable-news-alert.lua lua/plugins/neo-tree.lua \
+                     lua/plugins/snacks-animated-scrolling-off.lua; do
+        ln -sf "$DOTFILES_DIR/nvim/.config/nvim/$nvim_file" "$TARGET_DIR/.config/nvim/$nvim_file"
+    done
     ln -sf "$DOTFILES_DIR/pi/.pi/agent/settings.json" "$TARGET_DIR/.pi/agent/settings.json"
     ln -sf "$DOTFILES_DIR/pi/.pi/agent/themes/wake-up-samurai.json" "$TARGET_DIR/.pi/agent/themes/wake-up-samurai.json"
     ln -sf "$DOTFILES_DIR/hypr/.config/hypr/hyprland.lua" "$TARGET_DIR/.config/hypr/hyprland.lua"
